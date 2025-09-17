@@ -1,0 +1,6 @@
+{
+  "appId": "com.wetpaws.app",
+  "appName": "WetPaws",
+  "webDir": "dist",
+  "bundledWebRuntime": false
+}

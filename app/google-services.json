@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "432518778685",
+    "project_id": "wetpaws-3aa97",
+    "storage_bucket": "wetpaws-3aa97.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:432518778685:android:e7d5bc400339011735ff54",
+        "android_client_info": {
+          "package_name": "com.wetpaws.app"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyCNpsYTn4hTSpqsJQacILZwO-onBiAVoPo"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
