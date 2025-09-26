@@ -1,0 +1,75 @@
+name: Preview First → Promote on Green
+
+on:
+  push:
+    branches: ["main"]
+  workflow_dispatch: {}
+
+jobs:
+  deploy-preview-and-verify:
+    runs-on: ubuntu-latest
+    env:
+      VERCEL_TOKEN: ${{ secrets.VERCEL_TOKEN }}
+      VERCEL_ORG_ID: ${{ secrets.VERCEL_ORG_ID }}
+      VERCEL_PROJECT_ID: ${{ secrets.VERCEL_PROJECT_ID }}
+      WETPAWS_SMOKE_SECRET: ${{ secrets.WETPAWS_SMOKE_SECRET }}
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+
+      - name: Install deps
+        run: npm ci
+
+      - name: Pull env (preview)
+        run: npx vercel pull --yes --environment=preview --token "$VERCEL_TOKEN"
+
+      - name: Build (preview)
+        run: npx vercel build --token "$VERCEL_TOKEN"
+
+      - name: Deploy preview
+        id: deploy
+        run: |
+          url=$(npx vercel deploy --prebuilt --token "$VERCEL_TOKEN")
+          echo "url=$url" >> $GITHUB_OUTPUT
+          echo "Preview URL: $url"
+
+      - name: Wait for health
+        run: |
+          for i in {1..30}; do
+            if curl -sSf "${{ steps.deploy.outputs.url }}/" > /dev/null; then
+              echo "App is up"; exit 0; fi; echo "Waiting..."; sleep 5; done; exit 1
+
+      - name: Verify /api/gemini JSON (preview)
+        run: |
+          sudo apt-get update && sudo apt-get install -y jq
+          resp=$(curl -s -X POST "${{ steps.deploy.outputs.url }}/api/gemini" \
+            -H 'Content-Type: application/json' \
+            -H "x-wetpaws-secret: $WETPAWS_SMOKE_SECRET" \
+            -d '{"prompt":"Count the words in the title and echo it back.","sample":{"id":"demo","title":"WetPaws Smoke Test","createdAt":"2025-09-12T00:00:00.000Z"}}')
+          echo "Response: $resp"
+          echo "$resp" | jq -e '.ok == true and (.echoTitle|type=="string") and (.wordCount|type=="number")' \
+            || (echo "❌ Invalid JSON or schema from /api/gemini (preview)" && exit 1)
+
+      - name: Promote preview → production
+        run: npx vercel promote "${{ steps.deploy.outputs.url }}" --token "$VERCEL_TOKEN"
+
+      - name: Pull env (production)
+        run: npx vercel pull --yes --environment=production --token "$VERCEL_TOKEN"
+
+      - name: Verify /api/gemini JSON (production)
+        run: |
+          sudo apt-get update && sudo apt-get install -y jq
+          prod="https://$(npx vercel ls --token "$VERCEL_TOKEN" | awk '/prod +READY/ {print $2; exit}')"
+          echo "Prod URL: $prod"
+          resp=$(curl -s -X POST "$prod/api/gemini" \
+            -H 'Content-Type: application/json' \
+            -H "x-wetpaws-secret: $WETPAWS_SMOKE_SECRET" \
+            -d '{"prompt":"Count the words in the title and echo it back.","sample":{"id":"demo","title":"WetPaws Smoke Test","createdAt":"2025-09-12T00:00:00.000Z"}}')
+          echo "Response: $resp"
+          echo "$resp" | jq -e '.ok == true and (.echoTitle|type=="string") and (.wordCount|type=="number")' \
+            || (echo "❌ Invalid JSON or schema from /api/gemini (prod)" && exit 1)

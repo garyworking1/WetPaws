@@ -1,0 +1,12 @@
+.profile-page {
+    padding: 20px;
+  }
+  
+  .pet-profile-image {
+    width: 150px;
+    height: 150px;
+    border-radius: 50%;
+    object-fit: cover;
+    margin-bottom: 20px;
+  }
+  

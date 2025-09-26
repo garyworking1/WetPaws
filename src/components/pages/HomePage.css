@@ -1,0 +1,14 @@
+.homepage {
+  padding: 20px;
+}
+
+.spot-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+  gap: 20px;
+}
+
+.spot-list a {
+  text-decoration: none;
+  color: inherit;
+}

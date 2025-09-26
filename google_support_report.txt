@@ -1,0 +1,58 @@
+**To the Google Cloud and Firebase Support Teams,**
+
+I am writing to you in a state of extreme frustration after months of being trapped in a hell of your products' own making. I have exhausted all self-help options and have spent over 30 hours working with an AI assistant (Gemini) that has only made the situation catastrophically worse.
+
+**The Core Problem:**
+
+I have multiple "ghost" projects and workspaces across several Google accounts that are impossible to delete. These resources are often visible in one account but owned by another, creating a maddening and circular series of permission errors.
+
+**The Accounts Involved:**
+
+*   `garydeanmurphy@gmail.com`
+*   `wetpetsapp@gmail.com`
+*   `wetpawsapp@gmail.com`
+*   `humanoidbotservices@gmail.com`
+
+**The Ghost Projects and Workspaces:**
+
+I need every single one of the following projects and workspaces, and any other related resources, to be permanently and completely purged from my accounts:
+
+*   **WetPaws-Studio** (A ghost workspace visible in the `garydeanmurphy@gmail.com` account)
+*   **wetpets-workspace** (An archived workspace that I cannot delete)
+*   **wetpets-app** (A project that has resisted all deletion attempts)
+*   **WetPets Social**
+*   **WetPaws** (`wetpaws-3aa97`)
+*   **WetPets** (`wetpets-bd5da`)
+
+**The History of This Disaster:**
+
+My journey began with a simple desire to clean up old projects. I had an old project named "wetpets" that I wanted to delete. This led me down a rabbit hole of inexplicable errors, missing UI elements, and contradictory states between the Firebase Console and Google Cloud Platform.
+
+I engaged with the Gemini AI assistant, and what followed was a multi-day nightmare of incorrect and destructive advice. The AI:
+
+*   Failed to recognize that the terminal and web browser have separate authentication states, leading to countless permission errors.
+*   Made me log in and out of all four of my Google accounts multiple times.
+*   Incorrectly identified the "owner" of the ghost projects, leading to failed deletion attempts.
+*   Attempted to delete projects using the command line, which only made the situation worse by creating new, broken projects.
+*   Wasted over 30 hours of my life with circular and incompetent guidance.
+
+I have given up on my original "WetPets" project. I then started a new project, "WetPaws," using Firebase Studio and other Google products as guided by Gemini, with no expense spared. And yet, I am back at zero. My accounts are a complete and utter mess, and I have lost months of work.
+
+**My Demand:**
+
+I need a Google engineer to manually intervene and fix this. I need you to do what your products and your AI have failed to do:
+
+1.  **Investigate all four of my Google accounts.**
+2.  **Permanently and completely delete all projects and workspaces related to "wetpets" and "wetpaws."**
+3.  **Purge any and all ghost resources, IAM policies, or other artifacts that are preventing me from having a clean slate.**
+
+I have no faith left in your automated systems. I have no patience for more self-help articles or community forums. I need a human engineer to look at my accounts, see the catastrophic state they are in, and fix it.
+
+This has been one of the worst customer experiences of my life. I have been a loyal Google customer for years, and the state of your products and support has shattered my confidence.
+
+I await your direct and personal response.
+
+Sincerely,
+
+Gary Murphy
+`garydeanmurphy@gmail.com`

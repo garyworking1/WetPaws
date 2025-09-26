@@ -1,0 +1,96 @@
+/* General page styling */
+.user-profile-page {
+  max-width: 800px;
+  margin: 2rem auto;
+  padding: 2rem;
+  background-color: #ffffff;
+  border-radius: 8px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+}
+
+/* Container for the main profile section */
+.dog-profile {
+  display: flex;
+  flex-wrap: wrap; /* Allows items to wrap on smaller screens */
+  align-items: flex-start; /* Align items to the top */
+  gap: 2rem; /* Space between image and info */
+  padding-bottom: 2rem;
+  margin-bottom: 2rem;
+  border-bottom: 2px solid #f0f0f0;
+}
+
+/* Profile image styling */
+.dog-profile-image {
+  width: 200px;
+  height: 200px;
+  border-radius: 50%; /* Makes the image circular */
+  object-fit: cover; /* Ensures the image covers the area without distortion */
+  box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+  border: 4px solid #fff;
+}
+
+/* Container for the text info */
+.dog-profile-info {
+  flex: 1; /* Allows the info to take up the remaining space */
+  min-width: 300px; /* Ensures it doesn't get too squished */
+}
+
+.dog-profile-info h2 {
+  font-size: 2.8rem;
+  color: #333;
+  margin-top: 0; /* Remove default margin */
+  margin-bottom: 0.5rem;
+}
+
+.dog-profile-info p {
+  font-size: 1.1rem;
+  color: #666;
+  line-height: 1.6;
+  margin-bottom: 0.5rem;
+}
+
+.dog-profile-info strong {
+  color: #444;
+}
+
+.dog-profile-info em {
+  color: #555;
+  font-style: italic;
+  display: block; /* Makes the bio appear on its own line */
+  margin-top: 1rem;
+}
+
+
+/* Spots Section */
+.user-spots h3 {
+  font-size: 2.2rem;
+  color: #333;
+  margin-bottom: 1.5rem;
+}
+
+.spot-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+  gap: 1.5rem;
+}
+
+.spot-list a {
+  text-decoration: none;
+  color: inherit;
+  transition: transform 0.2s ease-in-out, box-shadow 0.2s ease-in-out;
+}
+
+.spot-list a:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 10px 15px rgba(0,0,0,0.1);
+}
+
+
+/* Loading and Error states */
+.loading-container,
+.error-container {
+  text-align: center;
+  font-size: 1.5rem;
+  padding: 4rem 2rem;
+  color: #777;
+}

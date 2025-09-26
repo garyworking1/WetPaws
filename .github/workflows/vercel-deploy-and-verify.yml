@@ -1,0 +1,58 @@
+name: Vercel Deploy and Verify Gemini JSON
+
+on:
+  push:
+    branches: ["main"]
+  workflow_dispatch: {}
+
+jobs:
+  deploy-and-verify:
+    runs-on: ubuntu-latest
+    env:
+      VERCEL_TOKEN: ${{ secrets.VERCEL_TOKEN }}
+      VERCEL_ORG_ID: ${{ secrets.VERCEL_ORG_ID }}
+      VERCEL_PROJECT_ID: ${{ secrets.VERCEL_PROJECT_ID }}
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+
+      - name: Install deps
+        run: |
+          npm ci
+
+      - name: Pull Vercel env
+        run: npx vercel pull --yes --environment=production --token "$VERCEL_TOKEN"
+
+      - name: Build
+        run: |
+          npx vercel build --prod --token "$VERCEL_TOKEN"
+
+      - name: Deploy
+        id: deploy
+        run: |
+          url=$(npx vercel deploy --prebuilt --prod --token "$VERCEL_TOKEN")
+          echo "url=$url" >> $GITHUB_OUTPUT
+
+      - name: Wait for health
+        run: |
+          for i in {1..20}; do
+            if curl -sSf "${{ steps.deploy.outputs.url }}/" > /dev/null; then
+              echo "App is up"; break; fi; echo "Waiting..."; sleep 5; done
+
+      - name: Verify Gemini JSON
+        run: |
+          sudo apt-get update && sudo apt-get install -y jq
+          resp=$(curl -s -X POST "${{ steps.deploy.outputs.url }}/api/gemini" \
+            -H 'Content-Type: application/json' \
+            -d '{"prompt":"Count the words in the title and echo it back.","sample":{"id":"demo","title":"WetPaws Smoke Test","createdAt":"2025-09-12T00:00:00.000Z"}}')
+          echo "Response: $resp"
+          echo "$resp" | jq -e '.ok == true and (.echoTitle|type=="string") and (.wordCount|type=="number")' \
+            || (echo "❌ Invalid JSON or schema from /api/gemini" && exit 1)
+
+      - name: Output deployment URL
+        run: echo "Deployed to: ${{ steps.deploy.outputs.url }}"
